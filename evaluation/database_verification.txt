@@ -1,0 +1,76 @@
+\n=== 1. Tables ===
+movies   reviews
+\n=== 2. Movie count (expected: 30) ===
+total_movies
+------------
+30          
+\n=== 3. Review count (expected: at least 3000) ===
+total_reviews
+-------------
+14631        
+\n=== 4. Selected movies ===
+title                                        review_count
+-------------------------------------------  ------------
+Joker                                        597         
+Once Upon a Time... In Hollywood             580         
+Avengers: Endgame                            555         
+Captain Marvel                               552         
+A Star Is Born                               534         
+Black Panther                                531         
+Star Wars: The Rise of Skywalker             522         
+The Batman                                   507         
+Dune                                         498         
+Avengers: Infinity War                       490         
+Star Wars: The Last Jedi                     487         
+Solo: A Star Wars Story                      484         
+Wonder Woman                                 479         
+Parasite                                     477         
+Knives Out                                   473         
+La La Land                                   470         
+Top Gun: Maverick                            469         
+The Irishman                                 468         
+Dunkirk                                      467         
+Rogue One: A Star Wars Story                 462         
+First Man                                    461         
+Toy Story 4                                  460         
+Spider-Man: Far From Home                    457         
+Black Widow                                  454         
+Nope                                         452         
+BlacKkKlansman                               450         
+Star Wars: The Force Awakens                 450         
+Doctor Strange in the Multiverse of Madness  449         
+Ready Player One                             448         
+Wonder Woman 1984                            448         
+\n=== 5. Movies with fewer than 100 reviews (expected: no rows) ===
+\n=== 6. Sentiment distribution ===
+sentiment  total
+---------  -----
+negative   2201 
+positive   12430
+\n=== 7. Duplicate reviews (expected: no rows) ===
+\n=== 8. Invalid foreign keys (expected: no rows) ===
+\n=== 9. Sample reviews for the most-reviewed movie ===
+      title = Joker
+critic_name = Kay-B
+review_text = As committed as I was to Phoenixs performance, I found myself walking out of the theater wondering, why did we need to tell this deeply violent and triggering story now? Where does DC go from here and this standalone film?
+  sentiment = negative
+
+      title = Joker
+critic_name = David Gonzalez
+review_text = Every decade has that one transcendent film that&#44; as time progresses&#44; ultimately becomes a classic for cinephiles&#46; As the 2010s decade comes to a close&#44; the one film that will undoubtedly age like a fine wine is Todd Phillips masterpiece&#44; Joker&#46;
+  sentiment = positive
+
+      title = Joker
+critic_name = Brian Eggert
+review_text = It's less a genuinely transgressive approach than one closely modeled on the work of Martin Scorsese, and thus more an exercise in homage than rebellion. Even so, that won't stop people from aggrandizing it.
+  sentiment = negative
+
+      title = Joker
+critic_name = Alachia Queen
+review_text = The Joker is a powerful idea about accountability in our society but it's clear the script wasn't there. Luckily they were able to make it work with improv and interpretive dance.
+  sentiment = positive
+
+      title = Joker
+critic_name = Cris Kennedy
+review_text = Phoenix's preparation for and commitment to this role honours Ledger and his other predecessors, with an exhausted physicality, contortionist and Gollum-gaunt.
+  sentiment = positive

@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Raw datasets
+data/raw/*.csv
+data/raw/*.zip
+
+# Generated databases
+data/processed/*.db
+data/processed/*.db-*
+
+# Environment variables
+.env
+
+# macOS
+.DS_Store

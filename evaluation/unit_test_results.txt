@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.11, pytest-9.2.0, pluggy-1.7.0 -- /Users/dhruvsanagaram/Documents/GitHub/movie-review-search-engine/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/dhruvsanagaram/Documents/GitHub/movie-review-search-engine
+collecting ... collected 16 items
+
+tests/test_retrieval.py::test_tokenization PASSED                        [  6%]
+tests/test_retrieval.py::test_empty_tokenization PASSED                  [ 12%]
+tests/test_retrieval.py::test_html_decoding PASSED                       [ 18%]
+tests/test_retrieval.py::test_document_lengths PASSED                    [ 25%]
+tests/test_retrieval.py::test_term_frequency PASSED                      [ 31%]
+tests/test_retrieval.py::test_document_frequency PASSED                  [ 37%]
+tests/test_retrieval.py::test_idf PASSED                                 [ 43%]
+tests/test_retrieval.py::test_exact_bm25_score PASSED                    [ 50%]
+tests/test_retrieval.py::test_no_matching_terms PASSED                   [ 56%]
+tests/test_retrieval.py::test_term_frequency_ranking PASSED              [ 62%]
+tests/test_retrieval.py::test_document_length_normalization PASSED       [ 68%]
+tests/test_retrieval.py::test_keyword_matching PASSED                    [ 75%]
+tests/test_retrieval.py::test_top_k PASSED                               [ 81%]
+tests/test_retrieval.py::test_empty_query PASSED                         [ 87%]
+tests/test_retrieval.py::test_empty_corpus PASSED                        [ 93%]
+tests/test_retrieval.py::test_stable_tie_order PASSED                    [100%]
+
+============================== 16 passed in 0.04s ==============================
