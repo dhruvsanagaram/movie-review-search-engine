@@ -7,7 +7,12 @@ import html
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
-DB_PATH = ROOT_DIR / "data" / "processed" / "movies.db"
+BUNDLED_DB_PATH = Path(__file__).resolve().parent / "movies.db"
+DB_PATH = (
+    BUNDLED_DB_PATH
+    if BUNDLED_DB_PATH.exists()
+    else ROOT_DIR / "data" / "processed" / "movies.db"
+)
 
 
 def get_connection():
@@ -20,7 +25,10 @@ def get_connection():
             f"Database not found: {DB_PATH}"
         )
 
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(
+        f"{DB_PATH.resolve().as_uri()}?mode=ro",
+        uri=True,
+    )
 
     conn.row_factory = sqlite3.Row
 

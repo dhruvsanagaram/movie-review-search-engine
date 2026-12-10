@@ -1,0 +1,17 @@
+{
+    "services": {
+      "frontend": {
+        "root": "frontend/"
+      },
+      "backend": {
+        "root": ".",
+        "framework": "flask",
+        "entrypoint": "backend.app:app",
+        "buildCommand": "python scripts/fetch_movies_db.py"
+      }
+    },
+    "rewrites": [
+      { "source": "/api/(.*)", "destination": { "service": "backend" } },
+      { "source": "/(.*)", "destination": { "service": "frontend" } }
+    ]
+  }
