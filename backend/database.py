@@ -1,5 +1,8 @@
 
+import gzip
+import shutil
 import sqlite3
+import threading
 from pathlib import Path
 from contextlib import closing
 import html
@@ -7,12 +10,36 @@ import html
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
-BUNDLED_DB_PATH = Path(__file__).resolve().parent / "movies.db"
-DB_PATH = (
-    BUNDLED_DB_PATH
-    if BUNDLED_DB_PATH.exists()
-    else ROOT_DIR / "data" / "processed" / "movies.db"
-)
+COMPRESSED_DB_PATH = Path(__file__).resolve().parent / "movies.db.gz"
+LOCAL_DB_PATH = ROOT_DIR / "data" / "processed" / "movies.db"
+RUNTIME_DB_PATH = Path("/tmp/movies.db")
+
+_unpack_lock = threading.Lock()
+
+
+def get_db_path():
+    """
+    Return the SQLite file for this process.
+
+    Vercel can package the compressed database, then this
+    function unpacks it onto the writable temporary disk.
+    """
+
+    if not COMPRESSED_DB_PATH.exists():
+        return LOCAL_DB_PATH
+
+    with _unpack_lock:
+        if not RUNTIME_DB_PATH.exists():
+            partial_path = RUNTIME_DB_PATH.with_suffix(".db.partial")
+
+            with gzip.open(COMPRESSED_DB_PATH, "rb") as source, open(
+                partial_path, "wb"
+            ) as destination:
+                shutil.copyfileobj(source, destination, length=1024 * 1024)
+
+            partial_path.replace(RUNTIME_DB_PATH)
+
+    return RUNTIME_DB_PATH
 
 
 def get_connection():
@@ -20,13 +47,15 @@ def get_connection():
     Create a connection to the SQLite database.
     """
 
-    if not DB_PATH.exists():
+    db_path = get_db_path()
+
+    if not db_path.exists():
         raise FileNotFoundError(
-            f"Database not found: {DB_PATH}"
+            f"Database not found: {db_path}"
         )
 
     conn = sqlite3.connect(
-        f"{DB_PATH.resolve().as_uri()}?mode=ro",
+        f"{db_path.resolve().as_uri()}?mode=ro",
         uri=True,
     )
 
